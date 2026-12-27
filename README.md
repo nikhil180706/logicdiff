@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LogicDiff — AI-Native Digital Hardware IDE
 
-## Getting Started
+**"Cursor for Digital Circuits"** — an instrument-grade digital logic and modular 8-bit CPU hardware IDE built for the **AWS Amplify Your Ideas** hackathon.
 
-First, run the development server:
+- **Live URL:** *(Pending `aws amplifygen3 deploy` — see Deployment below)*
+- **License:** [MIT](./LICENSE)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Architecture
+
+```mermaid
+flowchart LR
+  U["Browser / PWA (Zero-Login Guest Workbench)"] --> RF["Next.js 16 + React Flow + ELKjs"]
+  RF --> SIM["Deterministic 4-State Simulator (0/1/X/E)"]
+  RF --> SC["Universal Signal Scope (SVG Waves + Hex Buses + Telemetry)"]
+  RF -->|"/api/agent/chat"| BR["Amazon Bedrock (Converse API + Tools)"]
+  RF -->|"/api/vision-import"| S3["Amazon S3 (<=5MB PNG/JPEG/WebP)"]
+  S3 --> BR
+  RF -->|"/api/projects (Optional Auth)"| PG["Amplify Gen 3 Managed Postgres + PostgREST"]
+  PG --> BA["Better Auth (Optional Sign-In)"]
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Key Features
+- **Deterministic 4-State Engine (`0`, `1`, `X`, `E`)** with cycle guard & bus contention detection
+- **44+ Components** across **8 collapsible accordions** (`ALU8`, `NET` wireless tunnels, `RAM`/`ROM`, `SR`/`T-FF`, `Control Unit`, `Package as Custom IC`)
+- **Universal Signal Scope:** Stepped SVG square waves, hex bus ribbons, `3.3V / 5.0V` rail telemetry, `Sweep Inputs`, `Watch in Scope` (`+W`), and `Explain Waveform`
+- **Cursor-style AI Agent Chatbot:** Co-Engineer vs. Socratic Tutor modes, inline action cards, verified visual diffs (`Verified: X/Y pass`), English + Hinglish support
+- **Photo-to-Circuit Modal:** Built-in `Sample Whiteboard Sketch` preview, scan-line animation, ELKjs orthogonal layout, amber low-confidence confirmation
+- **Exports & Editing:** Synthesizable **Verilog (`.v`)**, **SVG (`.svg`)**, **Netlist (`.json`)**, 25-step **Undo/Redo**, **Copy/Paste (`Cmd/Ctrl+C/V`)**, **RAM/ROM Hex Editor** with live `PC` row highlight
+- **Zero-Login Judge Sandboxes:** Opens directly into `Broken 4-Bit Adder`, `Live 8-Bit CPU`, and `Sample Whiteboard Sketch`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+cp .env.example .env.local   # Optional: app works offline/local-fallback without AWS keys
+npm run dev
+```
 
-## Learn More
+Open [http://localhost:3000](http://localhost:3000).
 
-To learn more about Next.js, take a look at the following resources:
+## Build & Typecheck
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npx tsc --noEmit && npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy to AWS Amplify Gen 3
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Install AWS CLI & configure your AWS IAM credentials (`aws configure`).
+2. Enable **Amazon Nova Pro** (or Claude) model access in the **Amazon Bedrock Console**.
+3. Apply [`amplify/schema.sql`](./amplify/schema.sql) to your **Managed PostgreSQL** instance (includes RLS policies).
+4. Set server-side env vars from [`.env.example`](./.env.example) in **Amplify Console → Environment variables**.
+5. Deploy:
+   ```bash
+   aws amplifygen3 deploy
+   ```
+   *(All `/api/*` routes bypass the PWA service worker cache and run safely server-side.)*

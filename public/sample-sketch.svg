@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" fill="none">
+  <!-- Whiteboard paper background with subtle dot texture -->
+  <rect width="640" height="340" rx="10" fill="#FAFAF7" stroke="#DCDCD5" stroke-width="2"/>
+  <text x="24" y="34" font-family="ui-monospace, monospace" font-size="13" fill="#64748B" font-weight="600">
+    WHITEBOARD SKETCH — 3-INPUT MAJORITY / LOGIC DEMO
+  </text>
+
+  <!-- Hand-drawn-feel input labels -->
+  <text x="36" y="102" font-family="ui-monospace, monospace" font-size="18" fill="#18181B" font-weight="700">A</text>
+  <text x="36" y="176" font-family="ui-monospace, monospace" font-size="18" fill="#18181B" font-weight="700">B</text>
+  <text x="36" y="250" font-family="ui-monospace, monospace" font-size="18" fill="#18181B" font-weight="700">C</text>
+
+  <!-- Input wires (slight organic curve like real marker) -->
+  <path d="M58 96 C 120 94, 150 98, 210 96" stroke="#27272A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M58 170 C 120 172, 160 118, 210 120" stroke="#27272A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M58 170 C 110 174, 155 212, 210 212" stroke="#D97706" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+  <path d="M58 244 C 120 242, 160 240, 210 238" stroke="#27272A" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- AND Gate sketch -->
+  <path d="M210 78 H258 C286 78 300 94 300 108 C300 122 286 138 258 138 H210 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/>
+  <text x="242" y="114" font-family="ui-monospace, monospace" font-size="13" fill="#18181B" font-weight="700">AND</text>
+
+  <!-- Ambiguous XOR Gate sketch (amber marker note) -->
+  <path d="M198 194 C212 212 212 238 198 256" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+  <path d="M208 194 C222 212 222 238 208 256 H248 C276 256 296 242 308 225 C296 208 276 194 248 194 Z" fill="#FFFBEB" stroke="#D97706" stroke-width="3.2" stroke-linejoin="round"/>
+  <text x="241" y="230" font-family="ui-monospace, monospace" font-size="12" fill="#B45309" font-weight="700">XOR?</text>
+
+  <!-- Intermediate wires to OR gate -->
+  <path d="M300 108 C 350 110, 365 152, 412 152" stroke="#27272A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M308 225 C 352 222, 365 182, 412 182" stroke="#27272A" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- OR Gate sketch -->
+  <path d="M408 134 C422 154 422 180 408 200 H448 C478 200 498 184 510 167 C498 150 478 134 448 134 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="3.2" stroke-linejoin="round"/>
+  <text x="444" y="172" font-family="ui-monospace, monospace" font-size="13" fill="#18181B" font-weight="700">OR</text>
+
+  <!-- Output wire + label -->
+  <path d="M510 167 H568" stroke="#0F766E" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="576" cy="167" r="10" fill="#0F766E" fill-opacity="0.16" stroke="#0F766E" stroke-width="2.6"/>
+  <text x="594" y="173" font-family="ui-monospace, monospace" font-size="16" fill="#0F766E" font-weight="700">OUT</text>
+
+  <!-- Honest sketch annotation -->
+  <text x="200" y="294" font-family="ui-monospace, monospace" font-size="11" fill="#B45309">
+    * dashed/amber stroke = low-confidence marker line
+  </text>
+</svg>
